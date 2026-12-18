@@ -1,0 +1,158 @@
+{
+  "updated_at": "2026-12-18",
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "how_to_update": "Ask Claude: 'cập nhật pricing.json theo tài liệu chính thức'. Every entry keeps source_url + verified_at. A price that is null makes cost N/A whenever that token type is > 0. Prices are never guessed from similar models.",
+  "sources": {
+    "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "openai": "https://developers.openai.com/api/docs/pricing"
+  },
+  "modifiers": {
+    "inference_geo": {
+      "us": 1.1,
+      "_note": "Claude 4.6+ with inference_geo='us' pays 1.1x on every token category (Anthropic pricing page, Data residency pricing)."
+    }
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "provider": "anthropic", "match": ["claude-fable-5-2*"],
+      "input": 8, "output": 40, "cache_read": 0.20, "cache_write_5m": 10, "cache_write_1h": 16, "cache_write_unspecified": null,
+      "fast": {"input": 16, "output": 80, "cache_read": 0.40, "cache_write_5m": 20, "cache_write_1h": 32,
+               "_note": "Fast mode $16/$80; cache multipliers (1.25x, 2x, 0.025x) stack on fast prices per docs."},
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-fable-5-1": {
+      "provider": "anthropic", "match": ["claude-fable-5-1*"],
+      "input": 10, "output": 50, "cache_read": 0.25, "cache_write_5m": 12.5, "cache_write_1h": 20, "cache_write_unspecified": null,
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-opus-5-5": {
+      "provider": "anthropic", "match": ["claude-opus-5-5*"],
+      "input": 4, "output": 20, "cache_read": 0.20, "cache_write_5m": 5, "cache_write_1h": 8, "cache_write_unspecified": null,
+      "fast": {"input": 8, "output": 40, "cache_read": 0.40, "cache_write_5m": 10, "cache_write_1h": 16,
+               "_note": "Fast mode $8/$40; cache multipliers (1.25x, 2x, 0.05x) stack on fast prices per docs."},
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-opus-5": {
+      "provider": "anthropic", "match": ["claude-opus-5", "claude-opus-5-2026*", "claude-opus-5[[]*"],
+      "input": 5, "output": 25, "cache_read": 0.50, "cache_write_5m": 6.25, "cache_write_1h": 10, "cache_write_unspecified": null,
+      "fast": {"input": 10, "output": 50, "cache_read": 1.0, "cache_write_5m": 12.5, "cache_write_1h": 20,
+               "_note": "Fast mode $10/$50 (research preview); standard cache multipliers stack."},
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-opus-4-8": {
+      "provider": "anthropic", "match": ["claude-opus-4-8*"],
+      "input": 5, "output": 25, "cache_read": 0.50, "cache_write_5m": 6.25, "cache_write_1h": 10, "cache_write_unspecified": null,
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-opus-4-7": {
+      "provider": "anthropic", "match": ["claude-opus-4-7*"],
+      "input": 5, "output": 25, "cache_read": 0.50, "cache_write_5m": 6.25, "cache_write_1h": 10, "cache_write_unspecified": null,
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-opus-4-6": {
+      "provider": "anthropic", "match": ["claude-opus-4-6*"],
+      "input": 5, "output": 25, "cache_read": 0.50, "cache_write_5m": 6.25, "cache_write_1h": 10, "cache_write_unspecified": null,
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-sonnet-5-5": {
+      "provider": "anthropic", "match": ["claude-sonnet-5-5*"],
+      "input": 2, "output": 10, "cache_read": 0.10, "cache_write_5m": 2.5, "cache_write_1h": 4, "cache_write_unspecified": null,
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-sonnet-5": {
+      "provider": "anthropic", "match": ["claude-sonnet-5", "claude-sonnet-5-2026*", "claude-sonnet-5[[]*"],
+      "input": 2, "output": 10, "cache_read": 0.20, "cache_write_5m": 2.5, "cache_write_1h": 4, "cache_write_unspecified": null,
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-sonnet-4-6": {
+      "provider": "anthropic", "match": ["claude-sonnet-4-6*"],
+      "input": 3, "output": 15, "cache_read": 0.30, "cache_write_5m": 3.75, "cache_write_1h": 6, "cache_write_unspecified": null,
+      "context_window": 1000000, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-haiku-5-5": {
+      "provider": "anthropic", "match": ["claude-haiku-5-5*"],
+      "input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_write_unspecified": null,
+      "tiers": [
+        {"above_prompt_tokens": 100000, "input": 0.50, "output": 2.50, "cache_read": 0.05, "cache_write_5m": 0.625, "cache_write_1h": 1.0,
+         "_note": "Prompt (incl. cache reads/writes) over 100,000 tokens: whole request at higher prices."}
+      ],
+      "context_window": null, "geo_modifier": true,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+    "claude-haiku-4-5": {
+      "provider": "anthropic", "match": ["claude-haiku-4-5*"],
+      "input": 1, "output": 5, "cache_read": 0.10, "cache_write_5m": 1.25, "cache_write_1h": 2, "cache_write_unspecified": null,
+      "context_window": null, "geo_modifier": false,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "verified_at": "2026-12-18"
+    },
+
+    "gpt-6.3-astra": {
+      "provider": "openai", "match": ["gpt-6.3-astra*"],
+      "input": 8.00, "output": 40.00, "cache_read": 0.40, "cache_write_5m": null, "cache_write_1h": null, "cache_write_unspecified": null,
+      "cache_write_30m": 10.00, "cache_write_12h": 20.00,
+      "tiers": [
+        {"above_prompt_tokens": 272000, "input": 16.00, "output": 60.00, "cache_read": 0.80,
+         "cache_write_30m": 20.00, "cache_write_12h": 40.00,
+         "_note": "Long rates: over 272,000 input tokens (incl. cached) apply to all input and output of that request."}
+      ],
+      "context_window": null,
+      "_note": "Standard tier. Codex logs report cache_write_input_tokens without TTL, so cache writes stay N/A if > 0.",
+      "source_url": "https://developers.openai.com/api/docs/pricing", "verified_at": "2026-12-18"
+    },
+    "gpt-6.2-astra": {
+      "provider": "openai", "match": ["gpt-6.2-astra*"],
+      "input": 8.00, "output": 40.00, "cache_read": 0.40, "cache_write_5m": null, "cache_write_1h": null, "cache_write_unspecified": null,
+      "cache_write_30m": 10.00, "cache_write_12h": 20.00,
+      "tiers": [
+        {"above_prompt_tokens": 272000, "input": 16.00, "output": 60.00, "cache_read": 0.80,
+         "cache_write_30m": 20.00, "cache_write_12h": 40.00}
+      ],
+      "context_window": null,
+      "source_url": "https://developers.openai.com/api/docs/pricing", "verified_at": "2026-12-18"
+    },
+    "gpt-6.1-sol": {
+      "provider": "openai", "match": ["gpt-6.1-sol*"],
+      "input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write_5m": null, "cache_write_1h": null, "cache_write_unspecified": null,
+      "cache_write_30m": 2.50, "cache_write_12h": 5.00,
+      "tiers": [
+        {"above_prompt_tokens": 272000, "input": 4.00, "output": 15.00, "cache_read": 0.20,
+         "cache_write_30m": 5.00, "cache_write_12h": 10.00}
+      ],
+      "context_window": null,
+      "source_url": "https://developers.openai.com/api/docs/pricing", "verified_at": "2026-12-18"
+    },
+    "gpt-6.1-terra": {
+      "provider": "openai", "match": ["gpt-6.1-terra*"],
+      "input": 1.00, "output": 5.00, "cache_read": 0.05, "cache_write_5m": null, "cache_write_1h": null, "cache_write_unspecified": null,
+      "cache_write_30m": 1.25, "cache_write_12h": 2.50,
+      "tiers": [
+        {"above_prompt_tokens": 272000, "input": 2.00, "output": 7.50, "cache_read": 0.10,
+         "cache_write_30m": 2.50, "cache_write_12h": 5.00}
+      ],
+      "context_window": null,
+      "source_url": "https://developers.openai.com/api/docs/pricing", "verified_at": "2026-12-18"
+    },
+    "gpt-6-sol": {
+      "provider": "openai", "match": ["gpt-6-sol*"],
+      "input": 2.00, "output": 10.00, "cache_read": 0.20, "cache_write_5m": null, "cache_write_1h": null, "cache_write_unspecified": null,
+      "cache_write_30m": 2.50, "cache_write_12h": 5.00,
+      "tiers": [
+        {"above_prompt_tokens": 272000, "input": 4.00, "output": 15.00, "cache_read": 0.40,
+         "cache_write_30m": 5.00, "cache_write_12h": 10.00}
+      ],
+      "context_window": null,
+      "source_url": "https://developers.openai.com/api/docs/pricing", "verified_at": "2026-12-18"
+    }
+  }
+}

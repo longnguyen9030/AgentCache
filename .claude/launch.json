@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "agentmonitor",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "agentmonitor", "serve"],
+      "port": 8765
+    }
+  ]
+}

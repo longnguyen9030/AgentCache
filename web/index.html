@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMonitor</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">AgentMonitor <span class="sub">context &amp; prompt caching · Claude Code + Codex</span></div>
+  <nav id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="breakdown">Breakdown</button>
+    <button data-tab="sessions">Sessions</button>
+    <button data-tab="anomalies">Anomalies</button>
+    <button data-tab="tools">Tools</button>
+    <button data-tab="pricing">Pricing</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+  <div class="status"><span id="scan-status">…</span> <button id="btn-scan" class="ghost">Scan now</button></div>
+</header>
+
+<section class="filters" id="filters">
+  <label>Source <select data-f="source"><option value="">Tất cả</option></select></label>
+  <label>Project <select data-f="project"><option value="">Tất cả</option></select></label>
+  <label>Model <select data-f="model"><option value="">Tất cả</option></select></label>
+  <label>Reasoning <select data-f="effort"><option value="">Tất cả</option></select></label>
+  <label>Từ <input type="date" data-f="date_from"></label>
+  <label>Đến <input type="date" data-f="date_to"></label>
+  <label class="chk"><input type="checkbox" data-f="sidechain" checked> Gồm subagent</label>
+  <span class="range-btns">
+    <button data-range="7">7 ngày</button><button data-range="30">30 ngày</button><button data-range="">Tất cả</button>
+  </span>
+</section>
+
+<main>
+  <section id="tab-overview" class="tab on">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Chi phí theo ngày <small>USD, giá API tương đương</small></h3><div id="ch-cost" class="chart"></div></div>
+      <div class="card"><h3>Cache hit rate theo ngày <small>cache read / prompt</small></h3><div id="ch-hit" class="chart"></div></div>
+    </div>
+    <div class="card"><h3>Tách chi phí <small>input · cache read · cache write · output</small></h3><div id="cost-split"></div></div>
+    <div class="card" id="unpriced"></div>
+  </section>
+
+  <section id="tab-breakdown" class="tab">
+    <div class="toolbar">Nhóm theo
+      <select id="group-by">
+        <option value="model">Model</option><option value="project">Project</option><option value="session">Session</option>
+        <option value="effort">Reasoning level</option><option value="source">Source</option><option value="day">Ngày</option>
+      </select>
+      <span class="hint">N/A = log không có dữ liệu · <sup>*</sup> = chỉ một phần request có dữ liệu (rê chuột để xem)</span>
+    </div>
+    <div class="card scroll"><table id="tbl-breakdown" class="data"></table></div>
+    <details class="card spec"><summary>Bảng specification các measurement</summary><div id="spec"></div></details>
+  </section>
+
+  <section id="tab-sessions" class="tab">
+    <div class="split">
+      <div class="card scroll list"><table id="tbl-sessions" class="data clickable"></table></div>
+      <div id="session-detail" class="detail"><p class="muted">Chọn một session để xem chi tiết.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-anomalies" class="tab">
+    <div class="toolbar">Loại
+      <select id="anom-kind">
+        <option value="">Tất cả</option><option value="cache_drop">Cache hit giảm</option>
+        <option value="context_jump">Context tăng đột biến</option><option value="context_util">Gần đầy context window</option>
+        <option value="dup_tool">Tool call trùng</option>
+      </select>
+    </div>
+    <div class="card scroll"><table id="tbl-anom" class="data clickable"></table></div>
+  </section>
+
+  <section id="tab-tools" class="tab">
+    <div class="grid2">
+      <div class="card scroll"><h3>Theo MCP server</h3><table id="tbl-servers" class="data"></table></div>
+      <div class="card scroll"><h3>Theo tool <small>sắp theo độ dài kết quả trả về context</small></h3><table id="tbl-tools" class="data"></table></div>
+    </div>
+  </section>
+
+  <section id="tab-pricing" class="tab">
+    <div class="card" id="pricing-head"></div>
+    <div class="card scroll"><table id="tbl-pricing-seen" class="data"></table></div>
+    <div class="card scroll"><table id="tbl-pricing" class="data"></table></div>
+  </section>
+
+  <section id="tab-settings" class="tab">
+    <div class="card">
+      <h3>Thư mục session logs <small>chỉ đọc, quét tăng dần</small></h3>
+      <table id="tbl-roots" class="data"></table>
+      <div class="row-add">
+        <select id="new-src"><option value="claude">claude</option><option value="codex">codex</option></select>
+        <input id="new-path" placeholder="Đường dẫn thư mục, ví dụ C:\Users\...\.claude\projects">
+        <button id="btn-browse" class="ghost">Browse…</button>
+        <button id="btn-add">Thêm</button>
+      </div>
+      <div class="row-add"><button id="btn-save">Lưu &amp; quét lại</button> <button id="btn-rebuild" class="danger ghost">Rebuild DB</button>
+        <span class="hint">Rebuild chỉ xóa dữ liệu thống kê trong SQLite rồi đọc lại log; log gốc không bị đụng tới.</span></div>
+    </div>
+    <div class="card">
+      <h3>Ngưỡng phát hiện bất thường</h3>
+      <div id="det-form" class="det-form"></div>
+      <button id="btn-save-det">Lưu ngưỡng &amp; chạy lại detector</button>
+    </div>
+    <div class="card scroll"><h3>File đang theo dõi</h3><table id="tbl-files" class="data"></table></div>
+  </section>
+</main>
+<div id="tip" class="tip" role="tooltip"></div>
+<script src="/app.js"></script>
+</body>
+</html>
